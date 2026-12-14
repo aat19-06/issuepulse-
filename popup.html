@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IssuePulse</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div>
+        <h1>IssuePulse</h1>
+        <p class="subtitle">Avoid duplicate work on GitHub issues</p>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="enabledToggle" checked />
+        <span>Active</span>
+      </label>
+    </header>
+
+    <main class="content">
+      <section class="legend">
+        <h2>Badge Guide</h2>
+        <div class="legend-grid">
+          <span class="pill available">Available</span>
+          <span>No PR, assignee, or claim</span>
+
+          <span class="pill pr_open">PR Open</span>
+          <span>Open PR references issue</span>
+
+          <span class="pill claimed">Claimed</span>
+          <span>Assigned or recent comment</span>
+
+          <span class="pill stale">Stale Claim</span>
+          <span>Claimed/assigned past threshold</span>
+        </div>
+      </section>
+
+      <section class="settings">
+        <label class="field">
+          <span>Stale claim threshold (days without PR)</span>
+          <input type="number" id="staleDaysInput" min="1" max="180" value="14" />
+        </label>
+
+        <label class="field">
+          <span>GitHub Token (optional — raises limit 60 → 5,000/hr)</span>
+          <input type="password" id="tokenInput" placeholder="ghp_..." />
+        </label>
+
+        <div class="btn-row">
+          <button id="saveBtn" class="btn btn-primary" type="button">Save Settings</button>
+          <button id="clearCacheBtn" class="btn" type="button">Refresh Cache</button>
+        </div>
+        <div id="statusMsg" class="status" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span id="rateLimitText">API quota: checking on next GitHub visit</span>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
