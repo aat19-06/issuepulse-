@@ -26,7 +26,10 @@
           <span>No PR, assignee, or claim</span>
 
           <span class="pill pr_open">PR Open</span>
-          <span>Open PR references issue</span>
+          <span>Active open PR references issue</span>
+
+          <span class="pill pr_stale">PR Stale</span>
+          <span>Open PR inactive past threshold</span>
 
           <span class="pill claimed">Claimed</span>
           <span>Assigned or recent comment</span>
@@ -37,14 +40,23 @@
       </section>
 
       <section class="settings">
-        <label class="field">
-          <span>Stale claim threshold (days without PR)</span>
-          <input type="number" id="staleDaysInput" min="1" max="180" value="14" />
-        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Stale claim (days)</span>
+            <input type="number" id="staleDaysInput" min="1" max="180" value="14" />
+          </label>
+          <label class="field">
+            <span>Stale PR (days)</span>
+            <input type="number" id="prStaleDaysInput" min="1" max="365" value="30" />
+          </label>
+        </div>
 
         <label class="field">
-          <span>GitHub Token (optional — raises limit 60 → 5,000/hr)</span>
-          <input type="password" id="tokenInput" placeholder="ghp_..." />
+          <span>GitHub Token (optional — 5,000/hr + GraphQL accuracy)</span>
+          <div class="token-row">
+            <input type="password" id="tokenInput" placeholder="ghp_... or github_pat_..." />
+            <button id="testTokenBtn" class="btn btn-compact" type="button">Verify</button>
+          </div>
         </label>
 
         <div class="btn-row">

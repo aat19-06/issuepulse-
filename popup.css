@@ -4,7 +4,7 @@
 
 body {
   margin: 0;
-  width: 340px;
+  width: 348px;
   background: #0f172a;
   color: #f8fafc;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -86,6 +86,12 @@ body {
   border-color: rgba(139, 92, 246, 0.4);
 }
 
+.pr_stale {
+  background: rgba(245, 158, 11, 0.14);
+  color: #f59e0b;
+  border-color: rgba(167, 139, 250, 0.45);
+}
+
 .claimed {
   background: rgba(239, 68, 68, 0.14);
   color: #f87171;
@@ -106,6 +112,12 @@ body {
   gap: 9px;
 }
 
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
 .field {
   display: flex;
   flex-direction: column;
@@ -116,6 +128,11 @@ body {
   font-size: 11px;
   font-weight: 600;
   color: #94a3b8;
+}
+
+.token-row {
+  display: flex;
+  gap: 6px;
 }
 
 input[type="number"],
@@ -157,6 +174,11 @@ input:focus {
   background: #334155;
 }
 
+.btn-compact {
+  flex: 0 0 auto;
+  padding: 7px 10px;
+}
+
 .btn-primary {
   background: #059669;
   border-color: #10b981;
@@ -167,10 +189,14 @@ input:focus {
 }
 
 .status {
-  min-height: 14px;
+  min-height: 15px;
   font-size: 11.5px;
   color: #34d399;
   font-weight: 600;
+}
+
+.status.is-error {
+  color: #f87171;
 }
 
 .footer {
